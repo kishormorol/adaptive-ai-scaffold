@@ -143,40 +143,48 @@ export function TopBar({ screen, setScreen, gate, setGate, onOpenTweaks }) {
         <span className="sub">· research prototype · v0.3.1</span>
       </div>
       <div className="topbar-nav">
-        <button className={screen === 'write' ? 'active' : ''} onClick={() => setScreen('write')}>Write</button>
-        <button className={screen === 'trace' ? 'active' : ''} onClick={() => setScreen('trace')}>Trace</button>
-        <button className={screen === 'teacher' ? 'active' : ''} onClick={() => setScreen('teacher')}>Instructor</button>
+        <button title="Student writing workspace" className={screen === 'write' ? 'active' : ''} onClick={() => setScreen('write')}>Write</button>
+        <button title="See how your draft evolved and where AI was used" className={screen === 'trace' ? 'active' : ''} onClick={() => setScreen('trace')}>Trace</button>
+        <button title="Instructor dashboard — class roster and AI usage breakdown" className={screen === 'teacher' ? 'active' : ''} onClick={() => setScreen('teacher')}>Instructor</button>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-        <div className="mono" style={{ fontSize: 10, color: 'var(--ink-3)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+        <div
+          className="mono"
+          title="Your writing and AI interactions are recorded for this session so your instructor can see your process"
+          style={{ fontSize: 10, color: 'var(--ink-3)', letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'default' }}
+        >
           <span style={{ display: 'inline-block', width: 6, height: 6, borderRadius: 0, background: 'var(--accent)', marginRight: 6, animation: 'pulse 2s infinite' }}/>
-          Logging active
+          Session active
         </div>
-        <div style={{
-          display: 'flex', alignItems: 'center', gap: 6,
-          fontFamily: 'var(--mono)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--ink-3)',
-          padding: '4px 8px', border: '0.5px solid var(--rule)', borderRadius: 2, background: 'var(--page)'
-        }}>
-          <span>gate</span>
+        <div
+          title="AI gate — controls how much you must write before AI unlocks"
+          style={{
+            display: 'flex', alignItems: 'center', gap: 6,
+            fontFamily: 'var(--mono)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--ink-3)',
+            padding: '4px 8px', border: '0.5px solid var(--rule)', borderRadius: 2, background: 'var(--page)'
+          }}>
+          <span>AI gate</span>
           <select
             value={gate} onChange={e => setGate(e.target.value)}
+            title="Soft: AI always available · Medium: write 30+ words first · Hard: write 60+ words and reflect first"
             style={{
               fontFamily: 'var(--mono)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em',
               background: 'transparent', border: 0, color: 'var(--ink)', cursor: 'pointer', outline: 'none'
             }}
           >
-            <option value="soft">soft</option>
-            <option value="medium">medium</option>
-            <option value="hard">hard</option>
+            <option value="soft">Soft — AI always available</option>
+            <option value="medium">Medium — write 30+ words first</option>
+            <option value="hard">Hard — write 60+ words + reflect</option>
           </select>
         </div>
         {onOpenTweaks && (
           <button
             onClick={onOpenTweaks}
             className="btn btn-ghost btn-sm"
+            title="Adjust AI gate settings"
             style={{ fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase' }}
           >
-            § tweaks
+            Settings
           </button>
         )}
       </div>

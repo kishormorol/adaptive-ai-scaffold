@@ -205,9 +205,6 @@ function HelpCard({ kind, onPick, disabled }) {
             {kind.label}
           </span>
           {kind.lastResort && <span className="chip chip-warn" style={{ fontSize: 9 }}>reflection required</span>}
-          <span className="mono muted-2" style={{ fontSize: 9, marginLeft: 'auto', letterSpacing: '0.1em' }}>
-            TIER {kind.tier}
-          </span>
         </div>
         <div className="text-xs" style={{ lineHeight: 1.5, color: 'var(--ink-2)' }}>{kind.blurb}</div>
         <div className="text-xs muted" style={{ lineHeight: 1.5, marginTop: 2, fontStyle: 'italic' }}>{kind.detail}</div>
@@ -285,7 +282,7 @@ export function AskAIFlow({ open, onClose, gate, studentReasoning, onComplete })
         background: 'var(--ink)', color: 'var(--page)',
         padding: '2px 10px', fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase',
       }}>
-        § AI SCAFFOLD · inline
+        AI Help
       </div>
       <button
         onClick={onClose}
@@ -490,7 +487,7 @@ export function AskAIFlow({ open, onClose, gate, studentReasoning, onComplete })
                 {(() => { const I = Icon[kind.icon]; return <I size={11} />; })()} &nbsp;{kind.label}
               </span>
               <span className="mono muted-2" style={{ fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                tier {kind.tier} · {kind.intensity}
+                {kind.detail}
               </span>
               <span className="mono muted-2" style={{ fontSize: 10, marginLeft: 'auto', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                 grounded in {responses[kind.id].citeNs.length} source{responses[kind.id].citeNs.length === 1 ? '' : 's'}

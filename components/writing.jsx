@@ -5,7 +5,47 @@ import { Icon, FigCaption, SourceSnippet } from './primitives';
 import { AskAIFlow, HELP_KINDS } from './askai';
 import { ASSIGNMENT, SOURCES } from './data';
 
+function WelcomeBanner({ onDismiss }) {
+  return (
+    <div style={{
+      background: 'rgba(43,74,106,0.05)',
+      border: '0.5px solid rgba(43,74,106,0.25)',
+      borderRadius: 2,
+      padding: '16px 20px',
+      marginBottom: 24,
+      display: 'flex',
+      gap: 16,
+      alignItems: 'flex-start',
+    }}>
+      <div style={{ flex: 1 }}>
+        <div style={{ fontFamily: 'var(--sans)', fontSize: 13, fontWeight: 600, color: 'var(--ai)', marginBottom: 6 }}>
+          How this tool works
+        </div>
+        <div className="serif text-sm" style={{ lineHeight: 1.65, color: 'var(--ink-2)', marginBottom: 10 }}>
+          Write your initial thoughts first, then use <strong>Ask AI</strong> to get targeted help — a nudge, feedback on your draft, a concept explanation, or a structure outline. AI assistance is designed to support your thinking, not replace it. All AI interactions are visible to your instructor.
+        </div>
+        <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
+          {[
+            { label: 'Write', desc: 'Compose your response here' },
+            { label: 'Trace', desc: 'Review how your draft evolved' },
+            { label: 'Instructor', desc: 'Teacher view of class progress' },
+          ].map(({ label, desc }) => (
+            <div key={label} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+              <span className="mono" style={{ fontSize: 10, color: 'var(--ai)', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>{label}</span>
+              <span className="serif muted" style={{ fontSize: 12 }}>— {desc}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <button className="btn btn-sm btn-primary" onClick={onDismiss} style={{ flexShrink: 0 }}>
+        Got it
+      </button>
+    </div>
+  );
+}
+
 export default function WritingScreen({ gate, setScreen }) {
+  const [showWelcome, setShowWelcome] = useState(true);
   const [draft, setDraft] = useState(
 `Spaced practice produces stronger long-term retention than massed practice because of how retrieval and context interact with memory.
 
@@ -32,6 +72,9 @@ When we cram, the material feels fluent in the moment but that fluency is mislea
       {/* main column — the essay */}
       <div style={{ padding: '32px 40px 80px', overflowY: 'auto', maxHeight: 'calc(100vh - 57px)' }}>
         <div style={{ maxWidth: 760, margin: '0 auto' }}>
+          {/* Welcome banner */}
+          {showWelcome && <WelcomeBanner onDismiss={() => setShowWelcome(false)} />}
+
           {/* Assignment header */}
           <div style={{ marginBottom: 24 }}>
             <div className="mono" style={{ fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink-3)', marginBottom: 6 }}>
@@ -81,8 +124,8 @@ When we cram, the material feels fluent in the moment but that fluency is mislea
             position: 'relative',
             borderRadius: 2,
           }}>
-            <FigCaption tag="FIG 1 · Your response">
-              Drafts are auto-saved. The learning trace captures revisions and AI interactions.
+            <FigCaption tag="Your draft">
+              Write your response below. Your work is saved as you type, and your revisions are captured in the Trace view.
             </FigCaption>
 
             <textarea
@@ -126,10 +169,12 @@ When we cram, the material feels fluent in the moment but that fluency is mislea
                   className="btn"
                   onClick={() => setAskAIOpen(true)}
                   disabled={!gateOK && gate === 'hard'}
+                  title={(!gateOK && gate === 'hard') ? `Write at least ${minWords} words to unlock AI help` : 'Get a hint, feedback, explanation, or outline from AI'}
                   style={{
                     borderColor: 'var(--ai)', color: 'var(--ai)',
                     boxShadow: '0 6px 18px -10px rgba(43,74,106,0.4)',
                     background: 'var(--page)',
+                    opacity: (!gateOK && gate === 'hard') ? 0.5 : 1,
                   }}
                 >
                   <Icon.Sparkles size={13} /> Ask AI
@@ -144,8 +189,8 @@ When we cram, the material feels fluent in the moment but that fluency is mislea
               {wordCount} words · target 180–250 · auto-saved 12s ago
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
-              <button className="btn" onClick={() => setScreen('trace')}>
-                <Icon.Diff size={13} /> View trace
+              <button className="btn" onClick={() => setScreen('trace')} title="See a before/after view of your draft and all AI interactions">
+                <Icon.Diff size={13} /> View learning trace
               </button>
               <button className="btn btn-primary">Submit draft</button>
             </div>
@@ -161,8 +206,8 @@ When we cram, the material feels fluent in the moment but that fluency is mislea
         overflowY: 'auto',
         maxHeight: 'calc(100vh - 57px)',
       }}>
-        <FigCaption tag="FIG 2 · Assigned sources">
-          {SOURCES.length} readings. AI responses are grounded in these.
+        <FigCaption tag="Assigned readings">
+          {SOURCES.length} readings for this assignment. AI responses are grounded in these sources.
         </FigCaption>
 
         {SOURCES.map(src => (
@@ -193,8 +238,8 @@ When we cram, the material feels fluent in the moment but that fluency is mislea
 
         <hr className="hairline" style={{ margin: '24px 0 18px' }} />
 
-        <FigCaption tag="FIG 3 · AI interactions">
-          Visible to your instructor.
+        <FigCaption tag="AI interactions">
+          Every time you use Ask AI, it's logged here and visible to your instructor.
         </FigCaption>
 
         {aiHistory.length === 0 ? (

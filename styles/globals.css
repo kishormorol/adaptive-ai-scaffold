@@ -84,7 +84,7 @@ body {
   color: var(--ink-3);
 }
 .fig-tag::before {
-  content: '§';
+  content: '·';
   font-family: var(--serif);
   font-size: 13px;
   color: var(--accent);
